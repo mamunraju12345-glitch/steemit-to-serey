@@ -38,9 +38,7 @@ jobs:
         run: |
           python main.py
 
-      - name: Run Serey Auto Vote (10 Upvotes)
-        run: |
-          python auto_vote.py
+    
 
       - name: Save Synced & Voted Records
         run: |
