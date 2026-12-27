@@ -6,15 +6,12 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 # ============================================================
-# SETTINGS & BRAND NEW FRESH TOKEN FOR MAMUN
+# SETTINGS
 # ============================================================
 
 STEEM_USERNAME = os.environ.get("STEEM_USERNAME", "").strip()
 SEREY_LOGIN = os.environ.get("SEREY_LOGIN", os.environ.get("SEREY_USERNAME", "mamun")).replace("@", "").strip()
-
-# মামুন অ্যাকাউন্টের আসল পার্মানেন্ট টোকেন
-FALLBACK_TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoicG9zdGluZyIsInVzZXJuYW1lIjoibWFtdW4iLCJwYXNzd29yZCI6IjVLNDhVSEF1a3JuTkNHUGVxeTczUkRNTlRBbm1HRm1RY2I4MzRrZUxNSndCQnpkWWJLQyIsImlhdCI6MTc5MDQyOTg0OH0.v5tdje9uHEQ6ckavhtAgQxQHEaPIqji1H09Jvk2uiTk"
-SEREY_TOKEN = os.environ.get("SEREY_TOKEN", FALLBACK_TOKEN).strip()
+SEREY_TOKEN = os.environ.get("SEREY_TOKEN", "").strip()
 
 SEREY_API_POST = "https://bengali.serey.io/api/posts"
 SUMMARIZE_API = "https://global-api.serey.io/api/v2/serey-web/summarize-post"
@@ -84,10 +81,12 @@ def format_body_and_thumbnail(body, metadata):
 
     if not thumbnail:
         m = re.search(r'!\[[^\]]*\]\((https?://[^)\s]+)', body, re.I)
-        if m: thumbnail = m.group(1)
+        if m:
+            thumbnail = m.group(1)
     if not thumbnail:
         m = re.search(r'<img[^>]+src=["\'](https?://[^"\'>\s]+)', body, re.I)
-        if m: thumbnail = m.group(1)
+        if m:
+            thumbnail = m.group(1)
 
     clean = re.sub(r'!\[[^\]]*\]\(\s*https?://[^)\s]+\s*\)', '', body, flags=re.I)
     clean = re.sub(r'<img\b[^>]*>', '', clean, flags=re.I)
@@ -207,21 +206,31 @@ def publish_post_api(token, post):
         "community_id": 2
     }
 
-    response = requests.post(SEREY_API_POST, json=payload, headers=headers, timeout=30)
-    print(f"Serey API Response Code: {response.status_code}", flush=True)
-    print(f"Serey API Response: {response.text[:300]}", flush=True)
+    try:
+        # connect timeout = 15s, read timeout = 120s
+        response = requests.post(SEREY_API_POST, json=payload, headers=headers, timeout=(15, 120))
+        print(f"Serey API Response Code: {response.status_code}", flush=True)
+        print(f"Serey API Response: {response.text[:300]}", flush=True)
 
-    if response.status_code in [200, 201]:
-        try:
-            res_data = response.json()
-            permlink = res_data.get("permlink") or res_data.get("data", {}).get("permlink")
-            if permlink:
-                requests.post(SUMMARIZE_API, json={"author": SEREY_LOGIN, "permlink": permlink}, timeout=10)
-        except Exception:
-            pass
-        return True
+        if response.status_code in [200, 201]:
+            try:
+                res_data = response.json()
+                permlink = res_data.get("permlink") or res_data.get("data", {}).get("permlink")
+                if permlink:
+                    requests.post(SUMMARIZE_API, json={"author": SEREY_LOGIN, "permlink": permlink}, timeout=15)
+            except Exception:
+                pass
+            return True
 
-    return False
+        return False
+
+    except requests.exceptions.ReadTimeout:
+        print("⚠ ReadTimeout: সার্ভার ১২০ সেকেন্ডের মধ্যে উত্তর দেয়নি। Serey প্রোফাইলে গিয়ে পোস্টটি পাবলিশ হয়েছে কি না চেক করুন।", flush=True)
+        return False
+
+    except requests.exceptions.RequestException as e:
+        print(f"✗ Network/Request Error: {e}", flush=True)
+        return False
 
 # ============================================================
 # MAIN
@@ -235,6 +244,10 @@ def main():
 
     if not STEEM_USERNAME:
         print("❌ Missing STEEM_USERNAME!", flush=True)
+        return
+
+    if not SEREY_TOKEN:
+        print("❌ Missing SEREY_TOKEN!", flush=True)
         return
 
     token = SEREY_TOKEN
