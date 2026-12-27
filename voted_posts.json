@@ -1,1 +1,21 @@
-[]
+{
+  "voted_posts": [
+    "acostaeladio/bicicletas-en-alquiler",
+    "ahlawat/the-farmers-daily-routine-begins-with-the-first-rays-of-dawn",
+    "discovercambodia/phnom-penh-kampot-kep-and-the-southern-islands",
+    "lostinhistory/on-this-day-in-1968-apollo-8-left-earth-behind-and-headed",
+    "mamun/it-seems-like-11-years-have-passed-in-this-distant-exile",
+    "sereyteam/serey-serey-io",
+    "sopheak-kh/breaking-news-zndv"
+  ],
+  "daily_random_authors": {
+    "2026-12-27": [
+      "acostaeladio",
+      "sopheak-kh",
+      "sereyteam",
+      "discovercambodia",
+      "lostinhistory",
+      "ahlawat"
+    ]
+  }
+}
