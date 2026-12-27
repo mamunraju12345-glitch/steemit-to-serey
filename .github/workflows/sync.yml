@@ -1,4 +1,4 @@
-name: Steemit to Serey Auto Sync & Vote
+name: Steemit to Serey Auto Sync
 
 on:
   schedule:
@@ -16,7 +16,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -34,24 +33,22 @@ jobs:
         env:
           STEEM_USERNAME: ${{ secrets.STEEM_USERNAME }}
           SEREY_LOGIN: ${{ secrets.SEREY_LOGIN }}
-          SEREY_PASSWORD: ${{ secrets.SEREY_PASSWORD }}
+          SEREY_TOKEN: ${{ secrets.SEREY_TOKEN }}
         run: |
           python main.py
 
-    
-
-      - name: Save Synced & Voted Records
+      - name: Save Synced Records
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # ফাইল থাকলে তবেই যোগ করবে
-          [ -f synced_posts.json ] && git add synced_posts.json
-          [ -f voted_posts.json ] && git add voted_posts.json
+          if [ -f synced_posts.json ]; then
+            git add synced_posts.json
+          fi
 
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Auto-update synced & voted records [skip ci]"
+            git commit -m "Auto-update synced records [skip ci]"
             git push
           fi
