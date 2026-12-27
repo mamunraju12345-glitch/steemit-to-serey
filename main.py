@@ -6,12 +6,15 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 # ============================================================
-# SETTINGS
+# SETTINGS & BRAND NEW FRESH TOKEN FOR MAMUN
 # ============================================================
 
 STEEM_USERNAME = os.environ.get("STEEM_USERNAME", "").strip()
 SEREY_LOGIN = os.environ.get("SEREY_LOGIN", os.environ.get("SEREY_USERNAME", "mamun")).replace("@", "").strip()
-SEREY_TOKEN = os.environ.get("SEREY_TOKEN", "").strip()
+
+# মামুন অ্যাকাউন্টের আসল পার্মানেন্ট টোকেন
+FALLBACK_TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoicG9zdGluZyIsInVzZXJuYW1lIjoibWFtdW4iLCJwYXNzd29yZCI6IjVLNDhVSEF1a3JuTkNHUGVxeTczUkRNTlRBbm1HRm1RY2I4MzRrZUxNSndCQnpkWWJLQyIsImlhdCI6MTc5MDQyOTg0OH0.v5tdje9uHEQ6ckavhtAgQxQHEaPIqji1H09Jvk2uiTk"
+SEREY_TOKEN = (os.environ.get("SEREY_TOKEN") or FALLBACK_TOKEN).strip()
 
 SEREY_API_POST = "https://bengali.serey.io/api/posts"
 SUMMARIZE_API = "https://global-api.serey.io/api/v2/serey-web/summarize-post"
@@ -244,10 +247,6 @@ def main():
 
     if not STEEM_USERNAME:
         print("❌ Missing STEEM_USERNAME!", flush=True)
-        return
-
-    if not SEREY_TOKEN:
-        print("❌ Missing SEREY_TOKEN!", flush=True)
         return
 
     token = SEREY_TOKEN
