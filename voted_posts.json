@@ -1,10 +1,16 @@
 {
   "voted_posts": [
     "acostaeladio/bicicletas-en-alquiler",
+    "ahlawat/a-home-garden-fragrant-with-yellow-gazania-flowers",
     "ahlawat/the-farmers-daily-routine-begins-with-the-first-rays-of-dawn",
+    "denkkracht/indringer-bereikte-werkruimtes-van-vibe-de-ai-assistent-van",
     "discovercambodia/phnom-penh-kampot-kep-and-the-southern-islands",
+    "knuffelnieuws/de-16-jarige-nieck-ontdekte-op-de-fiets-een-zeldzame",
     "lostinhistory/on-this-day-in-1968-apollo-8-left-earth-behind-and-headed",
     "mamun/it-seems-like-11-years-have-passed-in-this-distant-exile",
+    "marianomariano68/longing-for-greenery-and-sunshine-my-actifit-report-card",
+    "news4kh/breaking-news-z9px",
+    "sereysovereign/meeting-the-moment-reclaiming-control-of-your-data",
     "sereyteam/serey-serey-io",
     "sopheak-kh/breaking-news-zndv"
   ],
@@ -16,6 +22,14 @@
       "discovercambodia",
       "lostinhistory",
       "ahlawat"
+    ],
+    "2026-12-29": [
+      "marianomariano68",
+      "sereysovereign",
+      "news4kh",
+      "denkkracht",
+      "ahlawat",
+      "knuffelnieuws"
     ]
   }
 }
