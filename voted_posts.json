@@ -9,6 +9,7 @@
     "brianwave/serey-or-linktree-compare-prices-fees-and-features-and-see",
     "capitalpulse/cybersecurity-stocks-jump-after-google-ai-code-theft-and",
     "denkkracht/amsterdamse-rechter-verbiedt-meta-de-verkoop-van",
+    "denkkracht/honderden-wetenschappelijke-tijdschriften-van-springer",
     "denkkracht/indringer-bereikte-werkruimtes-van-vibe-de-ai-assistent-van",
     "discovercambodia/phnom-penh-kampot-kep-and-the-southern-islands",
     "dutchpitch/robin-veldman-wijst-feyenoord-af-en-nadert-nieuw-contract",
@@ -19,6 +20,7 @@
     "knuffelnieuws/vrijwillige-buschauffeurs-tot-80-jaar-houden-brabantse",
     "lostinhistory/on-this-day-in-1968-apollo-8-left-earth-behind-and-headed",
     "lostinhistory/the-anatomy-lesson-of-dr-nicolaes-tulp-how-a-25-year-old",
+    "lostinhistory/the-syndics-how-rembrandt-caught-five-stern-inspectors-mid",
     "mamun/before-getting-everything-you-need-to-learn-the-value-of",
     "mamun/it-seems-like-11-years-have-passed-in-this-distant-exile",
     "mamun/jugabilidad-de-hari-raid-cartas-epicas-y-explosion-de-luz",
@@ -30,6 +32,7 @@
     "sereyteam/serey-serey-io",
     "sopheak-kh/breaking-news-zndv",
     "sportivo/cambuur-verkoopt-hamache-voor-recordbedrag-aan-villarreal",
+    "stemvrij/in-een-kersttram-in-het-poolse-gdansk-klonk-zondag-erika-een",
     "vrij-libertaire/hackers-kraken-server-met-loongegevens-van-nederlandse",
     "web3-nederland/ethereum-schort-straf-voor-validators-tijdelijk-op-vanwege"
   ],
@@ -67,7 +70,10 @@
       "ahlawat",
       "capitalpulse",
       "vrij-libertaire",
-      "knuffelnieuws"
+      "knuffelnieuws",
+      "lostinhistory",
+      "denkkracht",
+      "stemvrij"
     ]
   }
 }
