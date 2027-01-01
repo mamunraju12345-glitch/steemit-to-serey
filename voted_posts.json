@@ -1,6 +1,7 @@
 {
   "voted_posts": [
     "acostaeladio/bicicletas-en-alquiler",
+    "acostaeladio/el-catorceno-de-fin-de-ano",
     "acostaeladio/iguana-en-apuros",
     "acostaeladio/mangos-directos-al-paladar",
     "ahlawat/a-home-garden-fragrant-with-yellow-gazania-flowers",
@@ -9,19 +10,25 @@
     "alexcoin42/vietnam-gives-its-first-crypto-exchange-license-to-scex",
     "brianwave/serey-or-linktree-compare-prices-fees-and-features-and-see",
     "capitalpulse/cybersecurity-stocks-jump-after-google-ai-code-theft-and",
+    "danielbrooks/claude-users-sue-anthropic-over-hidden-computer-tracking",
     "denkkracht/amsterdamse-rechter-verbiedt-meta-de-verkoop-van",
     "denkkracht/hackers-stelen-klantgegevens-van-zoho-pas-op-voor-valse",
     "denkkracht/honderden-wetenschappelijke-tijdschriften-van-springer",
     "denkkracht/indringer-bereikte-werkruimtes-van-vibe-de-ai-assistent-van",
+    "denkkracht/nibc-haalt-website-offline-vanwege-aanhoudende-cyberdreiging",
     "discovercambodia/phnom-penh-kampot-kep-and-the-southern-islands",
     "dutchpitch/robin-veldman-wijst-feyenoord-af-en-nadert-nieuw-contract",
     "ebrahim123/into-the-unknown-fascinating-secrets-hidden-in-the-deep-2",
     "freebird/wisconsin-still-probes-stores-for-selling-gas-too-cheap-its",
+    "freeman/ai-companies-should-answer-for-the-harm-their-products-cause",
     "freeman/aiwire-daily-31-dec",
+    "frontier/watchdog-investigates-b-m-after-shopper-wrongly-put-on-face",
     "geschiedgids/de-staalmeesters-hoe-rembrandt-vijf-strenge-keurmeesters",
     "jobayerb/steemhop-games",
+    "khmer-tech/etf-bitcoin",
     "knuffelnieuws/buren-in-limmen-bouwen-het-top-2000-cafe-na-in-de-achtertuin",
     "knuffelnieuws/de-16-jarige-nieck-ontdekte-op-de-fiets-een-zeldzame",
+    "knuffelnieuws/de-groningse-familie-veuger-kreeg-een-verrassing-in-het-lego",
     "knuffelnieuws/vrijwillige-buschauffeurs-tot-80-jaar-houden-brabantse",
     "lostinhistory/on-this-day-in-1968-apollo-8-left-earth-behind-and-headed",
     "lostinhistory/the-anatomy-lesson-of-dr-nicolaes-tulp-how-a-25-year-old",
@@ -34,6 +41,7 @@
     "mamun/why-justin-suns-investment-in-tron-inc-caught-my-attention",
     "marianomariano68/longing-for-greenery-and-sunshine-my-actifit-report-card",
     "marketdesk/president-trump-imposed-a-15-tariff-on-refined-copper",
+    "nathanoak/president-trump-said-he-expects-the-castro-family-would-be",
     "natuur/zilvermeeuw-krijgt-in-2027-een-eigen-jaar-omdat-de-soort",
     "news4kh/breaking-news-z9px",
     "news4kh/korean-official-held-cambodia-worker-recruitment-case",
@@ -93,6 +101,16 @@
       "knuffelnieuws",
       "natuur",
       "news4kh"
+    ],
+    "2027-01-02": [
+      "frontier",
+      "freeman",
+      "khmer-tech",
+      "danielbrooks",
+      "denkkracht",
+      "nathanoak",
+      "knuffelnieuws",
+      "acostaeladio"
     ]
   }
 }
